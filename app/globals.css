@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+}
+
+/* Cores herdadas do Seleção Simplificada. Claro: cinza quente + lima-oliva. */
+:root {
+  --background: #fafaf7;
+  --foreground: #171717;
+  --card: #ffffff;
+  --primary: #55761c;
+  --primary-hover: #476318;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eef4dc;
+  --accent-foreground: #3d5714;
+  --highlight: #d4f26a;
+  --secondary: #f3f2ed;
+  --muted-foreground: #6b6b64;
+  --border: #e8e7e0;
+}
+
+/* Escuro: preto e cinza com roxo de destaque */
+:root.dark {
+  --background: #0c0b10;
+  --foreground: #ececf1;
+  --card: #15141b;
+  --primary: #8b6cf5;
+  --primary-hover: #a186f7;
+  --primary-soft: #231c3d;
+  --accent-foreground: #c4b5fd;
+  --highlight: #c4b5fd;
+  --secondary: #1d1b25;
+  --muted-foreground: #9b99a8;
+  --border: #2a2833;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, border-color 0.3s;
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px -12px rgb(23 23 23 / 0.15);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}

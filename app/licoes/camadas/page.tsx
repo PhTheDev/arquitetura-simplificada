@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Aprofundar from "@/components/Aprofundar";
 import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
@@ -38,6 +39,7 @@ export default function Camadas() {
         É um bom ponto de partida para a maioria das aplicações: fácil de explicar e de testar. O custo aparece quando uma mudança
         pequena obriga a mexer nas quatro camadas, ou quando uma camada só repassa chamadas. Nesse caso, ela não precisa existir.
       </p>
+      <Aprofundar slug="camadas" />
       <NavLicoes atual="/licoes/camadas" />
     </main>
   );

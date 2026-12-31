@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Aprofundar from "@/components/Aprofundar";
 import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
@@ -39,6 +40,7 @@ export default function ClienteServidor() {
         banco e regras importantes ficam do lado do servidor. O custo é depender da rede: se ela falha, o pedido não chega, e a tela
         precisa saber lidar com isso.
       </p>
+      <Aprofundar slug="cliente-servidor" />
       <NavLicoes atual="/licoes/cliente-servidor" />
     </main>
   );

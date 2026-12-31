@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Aprofundar from "@/components/Aprofundar";
 import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
@@ -64,6 +65,7 @@ export default async function PaginaDaLicao(props: Props) {
 
       <h2 className="mt-20 text-3xl">O que levar daqui</h2>
       <p className="mt-4 max-w-2xl text-muted-foreground">{levar}</p>
+      <Aprofundar slug={slug} />
       <NavLicoes atual={href} />
     </main>
   );

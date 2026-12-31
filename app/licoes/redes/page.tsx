@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Aprofundar from "@/components/Aprofundar";
 import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
@@ -41,6 +42,7 @@ export default function Redes() {
         ))}
       </dl>
 
+      <Aprofundar slug="redes" />
       <NavLicoes atual="/licoes/redes" />
     </main>
   );

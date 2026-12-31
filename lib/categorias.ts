@@ -39,7 +39,7 @@ export const categorias: Categoria[] = [
   {
     id: "estilos",
     nome: "Estilos e padrões",
-    topicos: [],
+    topicos: [{ titulo: "MVC", href: "/licoes/mvc" }, { titulo: "Arquitetura hexagonal", href: "/licoes/arquitetura-hexagonal" }, { titulo: "Arquitetura limpa", href: "/licoes/arquitetura-limpa" }],
   },
   {
     id: "distribuidos",
@@ -49,7 +49,7 @@ export const categorias: Categoria[] = [
   {
     id: "dados",
     nome: "Dados",
-    topicos: [{ titulo: "Modelagem" }, { titulo: "Replicação e particionamento" }],
+    topicos: [{ titulo: "SQL", href: "/licoes/sql" }, { titulo: "SQL e NoSQL", href: "/licoes/sql-e-nosql" }, { titulo: "Modelagem" }, { titulo: "Replicação e particionamento" }],
   },
   {
     id: "frontend",

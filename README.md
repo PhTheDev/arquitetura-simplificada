@@ -158,3 +158,7 @@ Ao escrever, use frases curtas, explique o termo técnico na primeira vez e dê 
 ## Licença
 
 [MIT](LICENSE). Pode usar, copiar e adaptar. Os vídeos e artigos indicados pertencem a quem os criou.
+
+## Situação do projeto
+
+🚧 **Projeto em andamento, em fase muito inicial de desenvolvimento.** As lições ainda estão sendo revisadas e podem ter erros, e tanto o conteúdo quanto o código podem mudar bastante.

@@ -25,6 +25,7 @@ const desenhos: Record<NomeDesenho, ComponentType> = {
   muro: D.Muro,
   documento: D.Documento,
   caixa: D.Caixa,
+  nuvem: D.Nuvem,
 };
 
 export default function Diagrama({ partes, passos }: Pick<Licao, "partes" | "passos">) {

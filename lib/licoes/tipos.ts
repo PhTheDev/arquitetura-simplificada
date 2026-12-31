@@ -1,6 +1,6 @@
 export type NomeDesenho =
   | "navegador" | "servidor" | "dns" | "banco" | "engrenagem" | "regras" | "teclado" | "chip" | "memoria"
-  | "codigo" | "calculadora" | "janelas" | "roteador" | "pessoa" | "cadeado" | "muro" | "documento" | "caixa";
+  | "codigo" | "calculadora" | "janelas" | "roteador" | "pessoa" | "cadeado" | "muro" | "documento" | "caixa" | "nuvem";
 
 /** Conteúdo de uma lição. A página é montada por app/licoes/[slug]. */
 export type Licao = {

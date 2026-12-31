@@ -171,3 +171,10 @@ export const Caixa = () => (
     <path d="M8 18l24 12 24-12M32 30v28M20 12l24 12" />
   </Desenho>
 );
+
+export const Nuvem = () => (
+  <Desenho>
+    <path d="M18 50a12 12 0 0 1-1-24 16 16 0 0 1 31-2 13 13 0 0 1-1 26z" />
+    <path d="M25 38h14M25 44h8" />
+  </Desenho>
+);

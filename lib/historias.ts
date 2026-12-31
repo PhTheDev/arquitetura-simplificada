@@ -44,6 +44,10 @@ export const historias: Record<string, string[]> = {
     "Falamos várias vezes que “o servidor responde”. Mas quem, exatamente, está do outro lado? Não é uma pessoa nem uma caixa misteriosa: é um programa, em um computador, esperando alguém chamar.",
     "Conhecer esse programa tira o mistério de colocar um site no ar. E já traz uma pergunta de arquitetura: o que dá para deixar pronto e o que precisa ser feito na hora?",
   ],
+  "tipos-de-servidor": [
+    "Seu site ficou pronto e funciona no seu computador. Mas, quando você fecha o notebook, ele some para todo mundo. Ele precisa morar em um computador que nunca desliga. Qual, e onde?",
+    "Essa é uma das primeiras decisões de quem coloca um sistema no ar, e ela mexe com o preço, com o trabalho do dia a dia e com o que acontece quando algo quebra. Conhecer as opções evita pagar caro demais ou ficar na mão.",
+  ],
   cache: [
     "Imagine responder à mesma pergunta mil vezes por dia, fazendo a conta inteira em todas elas. Em algum momento você anotaria a resposta em um papel e deixaria na mesa. Você acabou de inventar o cache.",
     "É um dos truques mais usados para deixar sistemas rápidos, e também um dos que mais confundem: sabe quando você muda o site e continua vendo a versão velha? Quase sempre é ele. Vale entender os dois lados.",

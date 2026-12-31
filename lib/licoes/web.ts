@@ -101,6 +101,33 @@ export const web: Licao[] = [
     levar: "“Servidor” pode ser a máquina ou o programa. O que dá para deixar pronto, deixe: entregar um arquivo é muito mais barato do que montar uma página a cada pedido.",
   },
   {
+    slug: "tipos-de-servidor",
+    titulo: "Onde mora um servidor:",
+    destaque: "local, VPS e nuvem",
+    intro: "Todo servidor é um computador ligado em algum lugar. O que muda é de quem ele é, quem cuida e como você paga. É como morar: casa própria, apartamento alugado ou hotel.",
+    partes: [
+      { nome: "Servidor local", exemplo: "A casa própria", papel: "Um computador físico dentro da empresa, com Windows Server ou Linux instalado. Você compra e cuida de tudo.", desenho: "servidor" },
+      { nome: "VPS", exemplo: "O apartamento alugado", papel: "Uma fatia de um computador grande, alugada por mês. Para você, parece uma máquina inteira.", desenho: "janelas" },
+      { nome: "Nuvem", exemplo: "O hotel", papel: "Muitos computadores de um provedor. Você usa o quanto precisa e costuma pagar pelo que usou.", desenho: "nuvem" },
+    ],
+    passos: [
+      { parte: 0, titulo: "O computador fica na empresa", texto: "É o servidor físico, também chamado de local ou on-premises. A equipe instala o sistema e coloca os programas.", quadro: ["sala da empresa", "▸ computador físico", "▸ Windows Server ou Linux", "▸ sistema da loja"] },
+      { parte: 0, titulo: "Você manda e você cuida", texto: "Os dados ficam em casa e o controle é total. Mas energia, internet, peças e cópias de segurança são por sua conta.", quadro: ["faltou luz?     problema seu", "disco queimou?  problema seu", "▸ controle:     todo seu"] },
+      { parte: 1, titulo: "Um computador vira vários", texto: "Um provedor divide uma máquina física em máquinas virtuais, cada uma com o próprio sistema. Você aluga uma delas.", quadro: ["um servidor físico do provedor", "VPS da Ana", "▸ VPS da sua loja", "VPS do Beto"] },
+      { parte: 1, titulo: "O tamanho é combinado", texto: "Você escolhe um plano e costuma pagar um valor fixo por mês. O provedor cuida da máquina, e você cuida do sistema dentro dela.", quadro: ["▸ plano: 2 núcleos, 4 GB", "provedor: máquina e energia", "você:     sistema e programas"] },
+      { parte: 2, titulo: "Servidores sob demanda", texto: "Na nuvem, você cria um servidor em minutos e desliga quando não precisa mais. AWS, Azure e Google Cloud são exemplos.", quadro: ["▸ criar servidor", "pronto em poucos minutos", "▸ desligar servidor"] },
+      { parte: 2, titulo: "Cresce no dia cheio", texto: "Se você configurar, entram mais máquinas na promoção e elas saem depois. Sem cuidado, a conta também cresce.", quadro: ["dia comum:  1 servidor", "▸ promoção:   5 servidores", "dia seguinte: 1 servidor"] },
+    ],
+    palavras: [
+      { nome: "On-premises", papel: "“No local”, em inglês: os servidores ficam na própria empresa." },
+      { nome: "Servidor dedicado", papel: "Um computador físico inteiro alugado só para você, no prédio do provedor." },
+      { nome: "Data center", papel: "Um prédio feito para servidores, com energia, refrigeração e internet reforçadas." },
+      { nome: "Máquina virtual", papel: "Um computador simulado dentro de outro. É a base do VPS e de boa parte da nuvem." },
+      { nome: "Híbrido", papel: "Usar os dois: uma parte na empresa e outra na nuvem." },
+    ],
+    levar: "Não existe o melhor para todos. Local dá controle, VPS dá preço previsível e nuvem dá flexibilidade. Quanto menos você cuida da máquina, mais depende de quem cuida.",
+  },
+  {
     slug: "cache",
     titulo: "O que é",
     destaque: "cache",

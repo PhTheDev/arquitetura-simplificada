@@ -18,6 +18,7 @@ export const categorias: Categoria[] = [
       { grupo: "Web", titulo: "Domínio, DNS e URL", href: "/licoes/dominio-dns-url" },
       { grupo: "Web", titulo: "O protocolo HTTP", href: "/licoes/http" },
       { grupo: "Web", titulo: "Servidor web", href: "/licoes/servidor-web" },
+      { grupo: "Web", titulo: "Local, VPS e nuvem", href: "/licoes/tipos-de-servidor" },
       { grupo: "Web", titulo: "Cache", href: "/licoes/cache" },
       { grupo: "Web", titulo: "Do clique à tela: redes", href: "/licoes/redes" },
       { grupo: "Segurança", titulo: "HTTP e HTTPS", href: "/licoes/http-e-https" },

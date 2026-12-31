@@ -59,7 +59,7 @@ export const categorias: Categoria[] = [
   {
     id: "nuvem",
     nome: "Nuvem e DevOps",
-    topicos: [{ titulo: "Integração e entrega contínuas" }],
+    topicos: [{ titulo: "Docker", href: "/licoes/docker" }, { titulo: "Integração e entrega contínuas" }],
   },
   {
     id: "seguranca",

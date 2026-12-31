@@ -27,3 +27,29 @@ export const git: Licao = {
   ],
   levar: "Faça commits pequenos, com mensagens claras. E nunca coloque senha em um commit: mesmo que você apague o arquivo depois, ela continua no histórico.",
 };
+
+export const docker: Licao = {
+  slug: "docker",
+  titulo: "O básico de",
+  destaque: "Docker",
+  intro: "“Na minha máquina funciona.” O Docker acaba com essa frase: ele põe o programa em uma caixa com tudo o que precisa para rodar, igual em qualquer computador.",
+  partes: [
+    { nome: "Dockerfile", exemplo: "A receita", papel: "Um arquivo de texto com os passos para montar o ambiente.", desenho: "documento" },
+    { nome: "Imagem", exemplo: "O bolo pronto", papel: "O pacote montado a partir da receita. Não muda e pode ser copiado.", desenho: "caixa" },
+    { nome: "Contêiner", exemplo: "Uma fatia servida", papel: "Uma imagem em execução. Dá para rodar vários da mesma imagem.", desenho: "engrenagem" },
+  ],
+  passos: [
+    { parte: 0, titulo: "Você escreve a receita", texto: "De onde partir, o que copiar, o que instalar e como iniciar.", quadro: ["▸ FROM node:24", "▸ WORKDIR /app", "▸ COPY . .", "▸ RUN npm install", "▸ CMD [\"npm\", \"start\"]"] },
+    { parte: 1, titulo: "Monta a imagem", texto: "O Docker segue a receita e gera um pacote com o programa e tudo de que ele depende.", quadro: ["▸ $ docker build -t loja .", "", "imagem “loja” pronta"] },
+    { parte: 2, titulo: "Roda o contêiner", texto: "O programa inicia isolado. O -p liga a porta 3000 do seu computador à do contêiner.", quadro: ["▸ $ docker run -p 3000:3000 loja", "", "abra http://localhost:3000"] },
+    { parte: 1, titulo: "Publica a imagem", texto: "Um registro, como o Docker Hub, guarda imagens. O servidor baixa a mesma que você testou.", quadro: ["▸ $ docker push voce/loja", "", "você → Docker Hub → servidor"] },
+    { parte: 2, titulo: "Sobe o sistema inteiro", texto: "Um site costuma ter mais de uma peça. Com o Docker Compose, um comando inicia todas juntas.", quadro: ["▸ $ docker compose up", "", "loja    rodando  (o site)", "banco   rodando  (PostgreSQL)"] },
+    { parte: 2, titulo: "Guarda os dados fora", texto: "Ao apagar um contêiner, o que estava dentro some. Por isso os dados do banco ficam em um volume.", quadro: ["contêiner banco → pode ser apagado", "▸ volume dados   → continua guardado"] },
+  ],
+  palavras: [
+    { nome: "Volume", papel: "Um espaço fora do contêiner, para dados que precisam durar." },
+    { nome: "Porta", papel: "Um número que identifica um serviço no computador, como 3000." },
+    { nome: "Máquina virtual", papel: "Simula um computador inteiro, com sistema próprio. O contêiner compartilha o kernel e por isso é mais leve." },
+  ],
+  levar: "Receita, imagem, contêiner: escreva uma vez, monte e rode em qualquer lugar. O Docker não muda a arquitetura do seu sistema, só garante que ele rode do mesmo jeito em todo canto.",
+};

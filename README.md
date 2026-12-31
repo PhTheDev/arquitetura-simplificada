@@ -14,7 +14,7 @@ npm run build   # gera o site estático em out/
 
 ## Criar uma lição
 
-Uma lição é só conteúdo: acrescente um item em `lib/licoes/` e ponha o `href` no tópico em
+Uma lição é só conteúdo: acrescente um item em `lib/licoes/`, conte em `lib/historias.ts` por que ela existe e ponha o `href` no tópico em
 `lib/categorias.ts`. A página é montada por `app/licoes/[slug]`. Confira com `node teste-licoes.mjs`.
 
 Se precisar de um diagrama próprio, crie uma pasta em `app/licoes/`, como em `app/licoes/redes/`.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
 import Diagrama from "./Diagrama";
@@ -13,6 +14,7 @@ export default function Camadas() {
       <h1 className="mt-3 text-4xl md:text-6xl">
         Arquitetura em <span className="font-serif font-normal italic">camadas</span>
       </h1>
+      <Historia slug="camadas" />
       <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
         Separar o sistema em andares, cada um com uma responsabilidade. Um pedido desce andar por andar e a resposta sobe pelo mesmo caminho.
       </p>

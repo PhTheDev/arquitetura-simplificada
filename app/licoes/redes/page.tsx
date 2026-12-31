@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
 import Diagrama from "./Diagrama";
@@ -21,6 +22,7 @@ export default function Redes() {
       <h1 className="mt-3 text-4xl md:text-6xl">
         Do clique à <span className="font-serif font-normal italic">tela</span>
       </h1>
+      <Historia slug="redes" />
       <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
         Antes de falar de arquitetura, vale saber o que acontece entre clicar em um link e ver a página. Acompanhe o caminho inteiro.
       </p>

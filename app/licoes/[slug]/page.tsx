@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Historia from "@/components/Historia";
 import NavLicoes from "@/components/NavLicoes";
 import { numeroDaLicao } from "@/lib/categorias";
 import { licoes } from "@/lib/licoes";
@@ -50,6 +51,7 @@ export default async function PaginaDaLicao(props: Props) {
       <h1 className="mt-3 text-4xl md:text-6xl">
         {titulo} <span className="font-serif font-normal italic">{destaque}</span>
       </h1>
+      <Historia slug={slug} />
       <p className="mt-10 max-w-2xl text-lg text-muted-foreground">{intro}</p>
 
       <div className="mt-10">

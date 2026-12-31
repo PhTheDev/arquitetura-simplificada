@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NavLicoes from "@/components/NavLicoes";
+import { numeroDaLicao } from "@/lib/categorias";
 import Diagrama from "./Diagrama";
 
 export const metadata: Metadata = { title: "Do clique à tela • Arquitetura Simplificada" };
@@ -16,11 +17,11 @@ const pecas = [
 export default function Redes() {
   return (
     <main className="mx-auto max-w-5xl px-5 py-16 md:px-8">
-      <p className="text-sm font-medium text-primary">Lição 1</p>
+      <p className="text-sm font-medium text-primary">Lição {numeroDaLicao("/licoes/redes")}</p>
       <h1 className="mt-3 text-4xl md:text-6xl">
         Do clique à <span className="font-serif font-normal italic">tela</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+      <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
         Antes de falar de arquitetura, vale saber o que acontece entre clicar em um link e ver a página. Acompanhe o caminho inteiro.
       </p>
 

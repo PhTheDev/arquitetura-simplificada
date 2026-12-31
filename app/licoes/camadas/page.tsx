@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NavLicoes from "@/components/NavLicoes";
+import { numeroDaLicao } from "@/lib/categorias";
 import Diagrama from "./Diagrama";
 import { camadas } from "./passos";
 
@@ -8,11 +9,11 @@ export const metadata: Metadata = { title: "Arquitetura em camadas • Arquitetu
 export default function Camadas() {
   return (
     <main className="mx-auto max-w-5xl px-5 py-16 md:px-8">
-      <p className="text-sm font-medium text-primary">Lição 2</p>
+      <p className="text-sm font-medium text-primary">Lição {numeroDaLicao("/licoes/camadas")}</p>
       <h1 className="mt-3 text-4xl md:text-6xl">
         Arquitetura em <span className="font-serif font-normal italic">camadas</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+      <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
         Separar o sistema em andares, cada um com uma responsabilidade. Um pedido desce andar por andar e a resposta sobe pelo mesmo caminho.
       </p>
 

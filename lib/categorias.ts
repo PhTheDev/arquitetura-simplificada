@@ -1,22 +1,33 @@
-export type Topico = { titulo: string; href?: string };
+export type Topico = { titulo: string; href?: string; /** Subtítulo que reúne tópicos vizinhos. */ grupo?: string };
 export type Categoria = { id: string; nome: string; topicos: Topico[] };
 
-/** Fonte única da barra lateral e da página inicial. Tópico sem href = em breve. */
+/** Fonte única da barra lateral, da página inicial e da ordem de leitura. Tópico sem href = em breve. */
 export const categorias: Categoria[] = [
   {
     id: "fundamentos",
     nome: "Fundamentos",
-    topicos: [{ titulo: "Do clique à tela: redes", href: "/licoes/redes" }, { titulo: "Arquitetura em camadas", href: "/licoes/camadas" }, { titulo: "Cliente e servidor", href: "/licoes/cliente-servidor" }, { titulo: "Coesão e acoplamento" }],
+    topicos: [
+      { grupo: "Computação", titulo: "O computador", href: "/licoes/computador" },
+      { grupo: "Computação", titulo: "O processador", href: "/licoes/processador" },
+      { grupo: "Computação", titulo: "Programas na memória", href: "/licoes/memoria" },
+      { grupo: "Computação", titulo: "O sistema operacional", href: "/licoes/sistema-operacional" },
+      { grupo: "Computação", titulo: "Linguagens de programação", href: "/licoes/linguagem-de-programacao" },
+      { grupo: "Computação", titulo: "Git", href: "/licoes/git" },
+      { grupo: "Web", titulo: "Cliente e servidor", href: "/licoes/cliente-servidor" },
+      { grupo: "Web", titulo: "Do clique à tela: redes", href: "/licoes/redes" },
+      { grupo: "Arquitetura", titulo: "Arquitetura em camadas", href: "/licoes/camadas" },
+      { grupo: "Arquitetura", titulo: "Coesão e acoplamento" },
+    ],
   },
   {
     id: "estilos",
     nome: "Estilos e padrões",
-    topicos: [{ titulo: "Arquitetura hexagonal" }, { titulo: "Arquitetura limpa" }, { titulo: "MVC" }],
+    topicos: [],
   },
   {
     id: "distribuidos",
     nome: "Sistemas distribuídos",
-    topicos: [{ titulo: "Monólito e microsserviços" }, { titulo: "Filas e eventos" }, { titulo: "Cache" }],
+    topicos: [{ titulo: "Monólito e microsserviços" }, { titulo: "Filas e eventos" }, { titulo: "Cache distribuído" }],
   },
   {
     id: "dados",
@@ -31,11 +42,17 @@ export const categorias: Categoria[] = [
   {
     id: "nuvem",
     nome: "Nuvem e DevOps",
-    topicos: [{ titulo: "Contêineres" }, { titulo: "Integração e entrega contínuas" }],
+    topicos: [{ titulo: "Integração e entrega contínuas" }],
   },
   {
     id: "seguranca",
     nome: "Segurança",
-    topicos: [{ titulo: "Autenticação e autorização" }],
+    topicos: [{ titulo: "Autenticação e autorização na prática" }],
   },
 ];
+
+const ordem = categorias.flatMap((c) => c.topicos).filter((t) => t.href);
+
+export function numeroDaLicao(href: string): number {
+  return ordem.findIndex((t) => t.href === href) + 1;
+}

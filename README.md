@@ -14,8 +14,11 @@ npm run build   # gera o site estático em out/
 
 ## Criar uma lição
 
-Cada lição é uma pasta em `app/licoes/`. Use `app/licoes/camadas/` como modelo e
-ponha o `href` no tópico em `lib/categorias.ts`. Os diagramas usam `Player` (passos) e `Palco` (partes ilustradas de `components/Desenhos.tsx`).
+Uma lição é só conteúdo: acrescente um item em `lib/licoes/` e ponha o `href` no tópico em
+`lib/categorias.ts`. A página é montada por `app/licoes/[slug]`. Confira com `node teste-licoes.mjs`.
+
+Se precisar de um diagrama próprio, crie uma pasta em `app/licoes/`, como em `app/licoes/redes/`.
+Os diagramas usam `Player` (passos) e `Palco` (partes ilustradas de `components/Desenhos.tsx`).
 
 ## Licença
 

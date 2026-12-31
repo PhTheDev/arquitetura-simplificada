@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NavLicoes from "@/components/NavLicoes";
+import { numeroDaLicao } from "@/lib/categorias";
 import Diagrama from "./Diagrama";
 import { nos } from "./passos";
 
@@ -8,11 +9,11 @@ export const metadata: Metadata = { title: "Cliente e servidor • Arquitetura S
 export default function ClienteServidor() {
   return (
     <main className="mx-auto max-w-5xl px-5 py-16 md:px-8">
-      <p className="text-sm font-medium text-primary">Lição 3</p>
+      <p className="text-sm font-medium text-primary">Lição {numeroDaLicao("/licoes/cliente-servidor")}</p>
       <h1 className="mt-3 text-4xl md:text-6xl">
         Cliente e <span className="font-serif font-normal italic">servidor</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+      <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
         Quase tudo na web funciona assim: um lado pede, o outro atende. Acompanhe um pedido de ida e volta.
       </p>
 

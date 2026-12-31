@@ -29,7 +29,9 @@ function Abas({
   aoNavegar?: () => void;
 }) {
   const caminho = usePathname().replace(/\/$/, "");
-  const [aberta, setAberta] = useState<string | null>("fundamentos");
+  const [aberta, setAberta] = useState<string | null>(
+    () => (categorias.find((c) => c.topicos.some((t) => t.href === caminho)) ?? categorias[0]).id,
+  );
   const duracao = useReducedMotion() ? 0 : 0.35;
   const id = useId();
 
@@ -80,8 +82,11 @@ function Abas({
                     transition={{ duration: duracao, ease }}
                     className="ml-6 overflow-hidden border-l pl-3"
                   >
-                    {c.topicos.map((t) => (
+                    {c.topicos.map((t, i) => (
                       <li key={t.titulo} className="py-0.5 text-sm">
+                        {t.grupo && t.grupo !== c.topicos[i - 1]?.grupo && (
+                          <p className="px-3 pb-1 pt-3 text-xs font-medium text-primary">{t.grupo}</p>
+                        )}
                         {t.href ? (
                           <Link
                             href={t.href}

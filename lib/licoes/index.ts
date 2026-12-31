@@ -1,0 +1,6 @@
+import { computacao } from "./computacao";
+import { git } from "./ferramentas";
+import type { Licao } from "./tipos";
+
+/** Lições montadas por app/licoes/[slug]. A ordem de leitura fica em lib/categorias.ts. */
+export const licoes: Licao[] = [...computacao, git];

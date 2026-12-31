@@ -20,7 +20,7 @@ export default function Home() {
             Lições curtas, com diagramas animados que mostram o que acontece dentro de um sistema.
           </p>
           <div className="rise mt-10" style={{ ["--i" as string]: 3 }}>
-            <Link href="/licoes/redes" className="inline-flex rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary-hover">
+            <Link href="/licoes/computador" className="inline-flex rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary-hover">
               Começar pela primeira lição →
             </Link>
           </div>
@@ -31,24 +31,35 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <h2 className="text-4xl font-medium md:text-5xl">Lições</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {categorias.map((c) => (
-              <li key={c.id} className="lift rounded-3xl border bg-card p-7 hover:border-primary/40">
-                <h3 className="text-xl font-medium">{c.nome}</h3>
-                <ul className="mt-4 space-y-2">
-                  {c.topicos.map((t) => (
-                    <li key={t.titulo}>
-                      {t.href ? (
-                        <Link href={t.href} className="font-medium text-primary underline-offset-4 hover:underline">
-                          {t.titulo} →
-                        </Link>
-                      ) : (
-                        <span className="text-muted-foreground">{t.titulo} · em breve</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
+            {categorias.map((c) => {
+              const grupos = [...new Set(c.topicos.map((t) => t.grupo))];
+              const dividida = grupos.length > 1;
+              return (
+                <li key={c.id} className={`lift rounded-3xl border bg-card p-7 hover:border-primary/40 ${dividida ? "col-span-full" : ""}`}>
+                  <h3 className="text-xl font-medium">{c.nome}</h3>
+                  <div className={dividida ? "mt-4 grid gap-8 sm:grid-cols-2 xl:grid-cols-3" : "mt-4"}>
+                    {grupos.map((g) => (
+                      <div key={g ?? c.id}>
+                        {g && <h4 className="mb-3 text-sm font-medium text-muted-foreground">{g}</h4>}
+                        <ul className="space-y-2">
+                          {c.topicos.filter((t) => t.grupo === g).map((t) => (
+                            <li key={t.titulo}>
+                              {t.href ? (
+                                <Link href={t.href} className="font-medium text-primary underline-offset-4 hover:underline">
+                                  {t.titulo} →
+                                </Link>
+                              ) : (
+                                <span className="text-muted-foreground">{t.titulo} · em breve</span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

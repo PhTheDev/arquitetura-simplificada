@@ -1,0 +1,128 @@
+import type { Licao } from "./tipos";
+
+export const web: Licao[] = [
+  {
+    slug: "internet",
+    titulo: "Como funciona",
+    destaque: "a internet",
+    intro: "A internet é uma rede de redes: milhões de computadores ligados por cabos, antenas e roteadores. Ela funciona como um correio muito rápido.",
+    partes: [
+      { nome: "Seu aparelho", exemplo: "Quem envia", papel: "Celular ou computador. Tem um endereço IP, como uma casa tem um endereço.", desenho: "navegador" },
+      { nome: "Roteadores", exemplo: "Os correios", papel: "Leem o endereço de cada pacote e passam para o próximo ponto do caminho.", desenho: "roteador" },
+      { nome: "Servidor", exemplo: "Quem recebe", papel: "Um computador ligado o tempo todo, esperando pedidos.", desenho: "servidor" },
+    ],
+    passos: [
+      { parte: 0, titulo: "A mensagem é dividida", texto: "Em vez de enviar tudo de uma vez, o aparelho corta a mensagem em pacotes numerados.", quadro: ["“Olá, tudo bem?”", "", "▸ [1: Olá,] [2: tudo] [3: bem?]"] },
+      { parte: 0, titulo: "Cada pacote ganha endereço", texto: "O IP de quem envia e o de quem recebe, como em um envelope.", quadro: ["pacote 1", "▸ de:   198.51.100.7", "▸ para: 203.0.113.10"] },
+      { parte: 1, titulo: "Os roteadores repassam", texto: "O pacote sai da sua casa, passa pelo provedor e segue de roteador em roteador, até por cabos no fundo do mar.", quadro: ["▸ casa → provedor → cabo → outro país"] },
+      { parte: 2, titulo: "O servidor junta tudo", texto: "Os pacotes podem chegar fora de ordem. Os números servem para montar de novo.", quadro: ["chegou: [1] [3] [2]", "▸ montou: “Olá, tudo bem?”"] },
+      { parte: 1, titulo: "E se um se perder?", texto: "Quem recebe sente falta do número e ele é enviado de novo. Quem cuida disso é o TCP.", quadro: ["chegou: [1] [ ] [3]", "▸ falta o 2, envie de novo"] },
+      { parte: 0, titulo: "A resposta volta", texto: "Ela faz o mesmo processo no sentido contrário, talvez por outro caminho.", quadro: ["▸ “Tudo, e você?”"] },
+    ],
+    palavras: [
+      { nome: "IP", papel: "O endereço numérico de um aparelho na rede." },
+      { nome: "Provedor", papel: "A empresa que liga a sua casa ao resto da internet." },
+      { nome: "Internet e web", papel: "A internet é a rede. A web são os sites que usam essa rede. E-mail e jogos também usam." },
+    ],
+    levar: "Nenhuma empresa é dona da internet inteira, e nenhum caminho é garantido. Por isso todo sistema na web precisa contar com demora e falha.",
+  },
+  {
+    slug: "dominio-dns-url",
+    titulo: "Domínio, DNS",
+    destaque: "e URL",
+    intro: "Ninguém decora 203.0.113.10. A gente decora nomes, e o DNS funciona como a agenda de contatos que transforma o nome em número.",
+    partes: [
+      { nome: "Navegador", exemplo: "Tem o nome", papel: "Lê a URL que você digitou e separa o domínio.", desenho: "navegador" },
+      { nome: "DNS", exemplo: "Tem a agenda", papel: "Responde qual é o IP de cada domínio.", desenho: "dns" },
+      { nome: "Servidor", exemplo: "Tem o site", papel: "Atende no endereço IP que o DNS informou.", desenho: "servidor" },
+    ],
+    passos: [
+      { parte: 0, titulo: "Você digita a URL", texto: "A URL é o endereço completo, e cada pedaço diz uma coisa.", quadro: ["https://loja.com/tenis?cor=azul", "", "▸ https       como conversar", "▸ loja.com    com quem (domínio)", "▸ /tenis      qual página", "▸ ?cor=azul   detalhes do pedido"] },
+      { parte: 0, titulo: "O navegador separa o domínio", texto: "Para achar o servidor, só interessa o nome loja.com. Antes de perguntar, ele olha se já sabe a resposta.", quadro: ["▸ loja.com = ?", "", "guardado de antes? não"] },
+      { parte: 1, titulo: "Pergunta ao DNS", texto: "Se o DNS do seu provedor não souber, ele pergunta a outros, do geral para o específico.", quadro: ["quem cuida de .com?", "quem cuida de loja.com?", "▸ qual é o IP de loja.com?"] },
+      { parte: 1, titulo: "O DNS responde", texto: "A resposta fica guardada por um tempo, para a próxima vez ser imediata.", quadro: ["▸ loja.com = 203.0.113.10"] },
+      { parte: 2, titulo: "Agora dá para bater na porta", texto: "Com o IP em mãos, o navegador se conecta ao servidor e pede a página.", quadro: ["conectando em 203.0.113.10", "▸ quero a página /tenis"] },
+    ],
+    palavras: [
+      { nome: "Domínio", papel: "O nome do site. Ele é registrado e renovado, não comprado para sempre." },
+      { nome: "Subdomínio", papel: "Uma divisão do domínio: blog.loja.com pode ficar em outro servidor." },
+      { nome: "Hospedagem", papel: "O servidor onde o site fica. Domínio e hospedagem são coisas separadas." },
+    ],
+    levar: "O domínio é o nome, o IP é o número e o DNS liga os dois. Isso permite trocar o site de servidor sem que ninguém precise aprender um endereço novo.",
+  },
+  {
+    slug: "http",
+    titulo: "O protocolo",
+    destaque: "HTTP",
+    intro: "Protocolo é um combinado sobre como conversar. O HTTP é o combinado da web: um lado faz um pedido em um formato conhecido e o outro responde em um formato conhecido.",
+    partes: [
+      { nome: "Navegador", exemplo: "Pergunta", papel: "Sempre começa a conversa, enviando um pedido (request).", desenho: "navegador" },
+      { nome: "Mensagem", exemplo: "O formulário", papel: "O texto que viaja: uma primeira linha, os cabeçalhos e, às vezes, um corpo.", desenho: "documento" },
+      { nome: "Servidor", exemplo: "Responde", papel: "Lê o pedido e devolve uma resposta (response).", desenho: "servidor" },
+    ],
+    passos: [
+      { parte: 0, titulo: "O navegador monta o pedido", texto: "A primeira linha diz o que fazer (GET, buscar) e com qual endereço.", quadro: ["▸ GET /tenis HTTP/1.1"] },
+      { parte: 1, titulo: "Junta os cabeçalhos", texto: "São informações extras: qual site, que formato aceita, qual idioma prefere.", quadro: ["GET /tenis HTTP/1.1", "▸ Host: loja.com", "▸ Accept: text/html", "▸ Accept-Language: pt-BR"] },
+      { parte: 2, titulo: "O servidor lê e decide", texto: "Existe essa página? A pessoa pode ver? Ele prepara a resposta.", quadro: ["▸ /tenis existe? sim"] },
+      { parte: 1, titulo: "A resposta sai", texto: "Primeiro um número, o status, que resume o resultado. Depois os cabeçalhos e o conteúdo.", quadro: ["▸ HTTP/1.1 200 OK", "Content-Type: text/html", "", "<h1>Tênis</h1>"] },
+      { parte: 0, titulo: "A página aparece", texto: "O navegador lê o conteúdo e desenha. Para cada imagem, faz outro pedido igual a esse.", quadro: ["▸ Tênis"] },
+      { parte: 2, titulo: "O servidor esquece você", texto: "Cada pedido é independente: o HTTP não lembra do anterior. Para lembrar, existem os cookies.", quadro: ["pedido 1: quem é você?", "▸ pedido 2: quem é você?"] },
+    ],
+    palavras: [
+      { nome: "Cabeçalho", papel: "Uma informação sobre a mensagem, no formato Nome: valor." },
+      { nome: "Corpo", papel: "O conteúdo em si: o HTML da resposta ou os dados de um formulário." },
+      { nome: "Sem estado", papel: "O protocolo não guarda memória entre um pedido e outro (stateless)." },
+    ],
+    levar: "HTTP é só pergunta e resposta em um formato combinado. Aperte F12 no navegador, abra a aba Rede e veja essas mensagens de verdade em qualquer site.",
+  },
+  {
+    slug: "servidor-web",
+    titulo: "Como funciona um",
+    destaque: "servidor web",
+    intro: "Um servidor web é um programa que fica esperando pedidos, como um atendente no balcão. Alguns ele resolve sozinho, outros ele passa para a cozinha.",
+    partes: [
+      { nome: "Navegador", exemplo: "O cliente", papel: "Faz os pedidos.", desenho: "navegador" },
+      { nome: "Servidor web", exemplo: "O atendente", papel: "Recebe tudo e entrega arquivos prontos. Nginx e Apache são exemplos.", desenho: "servidor" },
+      { nome: "Aplicação", exemplo: "A cozinha", papel: "O código do sistema, que monta respostas na hora.", desenho: "engrenagem" },
+    ],
+    passos: [
+      { parte: 1, titulo: "O servidor fica escutando", texto: "Ele inicia e espera em uma porta. Para sites, as portas combinadas são 80 (HTTP) e 443 (HTTPS).", quadro: ["▸ esperando na porta 443…"] },
+      { parte: 0, titulo: "Chega um pedido simples", texto: "O navegador quer a imagem do logotipo, que é igual para todo mundo.", quadro: ["▸ GET /logo.png"] },
+      { parte: 1, titulo: "Arquivo pronto: entrega direto", texto: "O servidor acha o arquivo no disco e devolve. Isso é conteúdo estático.", quadro: ["GET /logo.png", "▸ 200 OK  (arquivo do disco)"] },
+      { parte: 0, titulo: "Chega um pedido especial", texto: "Agora a pessoa quer ver os pedidos dela. Não existe um arquivo pronto para isso.", quadro: ["▸ GET /meus-pedidos"] },
+      { parte: 2, titulo: "A aplicação monta a resposta", texto: "O servidor repassa. O código confere quem é, busca no banco e monta a página. Isso é conteúdo dinâmico.", quadro: ["GET /meus-pedidos", "▸ quem é? Ana", "▸ pedidos da Ana: 2"] },
+      { parte: 1, titulo: "O servidor devolve", texto: "E já volta a atender. Ele cuida de muitas pessoas ao mesmo tempo.", quadro: ["▸ 200 OK  (feito na hora)", "", "esperando o próximo…"] },
+    ],
+    palavras: [
+      { nome: "Porta", papel: "Um número que separa os serviços de um mesmo computador." },
+      { nome: "localhost", papel: "O seu próprio computador. É onde você testa um site antes de publicar." },
+      { nome: "Proxy reverso", papel: "O servidor que fica na frente e repassa os pedidos para a aplicação certa." },
+    ],
+    levar: "“Servidor” pode ser a máquina ou o programa. O que dá para deixar pronto, deixe: entregar um arquivo é muito mais barato do que montar uma página a cada pedido.",
+  },
+  {
+    slug: "cache",
+    titulo: "O que é",
+    destaque: "cache",
+    intro: "Cache é deixar por perto uma cópia do que você usa muito. Como a água na geladeira: você não vai ao mercado toda vez que tem sede.",
+    partes: [
+      { nome: "Navegador", exemplo: "Precisa do dado", papel: "Pede a informação.", desenho: "navegador" },
+      { nome: "Cache", exemplo: "A geladeira", papel: "Guarda cópias e responde rápido. Pode ficar no navegador, na rede ou no servidor.", desenho: "memoria" },
+      { nome: "Servidor", exemplo: "O mercado", papel: "Tem a versão oficial, mas fica mais longe.", desenho: "servidor" },
+    ],
+    passos: [
+      { parte: 0, titulo: "O primeiro pedido", texto: "Você abre o site pela primeira vez, e ele precisa do logotipo.", quadro: ["▸ preciso de logo.png"] },
+      { parte: 1, titulo: "O cache está vazio", texto: "Ele não tem a cópia. Isso se chama cache miss.", quadro: ["preciso de logo.png", "▸ não tenho"] },
+      { parte: 2, titulo: "Busca no servidor", texto: "A viagem completa demora mais. Os tempos aqui são só exemplos.", quadro: ["▸ servidor envia logo.png", "tempo: 300 ms"] },
+      { parte: 1, titulo: "Guarda uma cópia", texto: "O servidor informa por quanto tempo a cópia vale.", quadro: ["▸ logo.png guardado", "vale por 1 dia"] },
+      { parte: 0, titulo: "O segundo pedido é rápido", texto: "A cópia já está ali: é um cache hit. O servidor nem fica sabendo.", quadro: ["preciso de logo.png", "▸ aqui está!", "tempo: 5 ms"] },
+      { parte: 2, titulo: "E se o original mudar?", texto: "A cópia fica velha. É preciso esperar vencer ou avisar que ela não vale mais.", quadro: ["▸ servidor: logo novo", "cache:    logo antigo"] },
+    ],
+    palavras: [
+      { nome: "TTL", papel: "O prazo de validade da cópia." },
+      { nome: "CDN", papel: "Servidores espalhados pelo mundo que guardam cópias perto de quem acessa." },
+      { nome: "Invalidar", papel: "Jogar a cópia fora porque o original mudou." },
+    ],
+    levar: "Cache troca novidade por velocidade. Use no que muda pouco e é muito pedido. Evite no que precisa estar sempre certo, como o saldo de uma conta.",
+  },
+];
